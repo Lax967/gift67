@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 6-Month Anniversary! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        /* Floating Petals/Hearts background */
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 7s linear infinite;
+            bottom: -50px;
+            opacity: 0.5;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 34px;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            text-align: center;
+            z-index: 10;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .subtitle {
+            color: #6c757d;
+            font-size: 16px;
+            margin-bottom: 30px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* --- DASHBOARD LAYOUT --- */
+        .dashboard-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            z-index: 10;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            flex: 1;
+            max-width: 260px;
+        }
+
+        /* --- CENTRAL FLOWER BOUQUET (CSS Art) --- */
+        .center-flower-zone {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bouquet {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            background: #ff758f;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(255, 71, 126, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: gentlePulse 4s ease-in-out infinite;
+        }
+        .bouquet::before, .bouquet::after {
+            content: '';
+            position: absolute;
+            background: #ff85a1;
+            border-radius: 50%;
+            width: 140px;
+            height: 140px;
+        }
+        .bouquet::before { transform: rotate(30deg); background: #ffa3b1; }
+        .bouquet::after { transform: rotate(60deg); background: #ffb3c1; }
+        
+        .flower-core {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #ff477e;
+            border-radius: 50%;
+            z-index: 5;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+        }
+        .flower-tag {
+            position: absolute;
+            bottom: -35px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: #ff477e;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #ffccd5;
+        }
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* --- ENVELOPE / LETTER SYSTEM --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 130px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        /* Angle left column towards the center */
+        .left-side .envelope-wrapper {
+            transform: rotateY(15deg);
+            transform-origin: right center;
+        }
+        /* Angle right column towards the center */
+        .right-side .envelope-wrapper {
+            transform: rotateY(-15deg);
+            transform-origin: left center;
+        }
+
+        .envelope-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), left 0.6s, top 0.6s, width 0.6s, height 0.6s;
+            background: #fff5f5;
+            border: 2px solid #ffb3c1;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Interactive Hover */
+        .envelope-wrapper:hover .envelope-card {
+            box-shadow: 0 12px 25px rgba(255, 71, 126, 0.15);
+            background: #ffffff;
+        }
+        .left-side .envelope-wrapper:hover .envelope-card { transform: rotateY(5deg) translateY(-4px); }
+        .right-side .envelope-wrapper:hover .envelope-card { transform: rotateY(-5deg) translateY(-4px); }
+
+        .envelope-card h3 {
+            color: #ff477e;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .envelope-card .label {
+            font-size: 12px;
+            color: #a3a3a3;
+        }
+        .wax-seal {
+            font-size: 24px;
+            margin-top: 8px;
+            animation: heartBeat 2s infinite;
+        }
+
+        /* --- LETTER TEXT (HIDDEN BY DEFAULT) --- */
+        .letter-content {
+            display: none;
+            color: #4a4a4a;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: center;
+            padding: 20px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        /* --- ZOOM TO CENTER ANIMATION CLASSES --- */
+        .envelope-wrapper.zoomed {
+            z-index: 100;
+        }
+        
+        .envelope-wrapper.zoomed .envelope-card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1) !important;
+            width: 380px;
+            height: 450px;
+            background: white;
+            border: 3px solid #ff477e;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        /* --- REVEAL / OPEN LETTER STATE --- */
+        .envelope-wrapper.opened .envelope-card h3,
+        .envelope-wrapper.opened .envelope-card .label,
+        .envelope-wrapper.opened .envelope-card .wax-seal {
+            display: none;
+        }
+        .envelope-wrapper.opened .letter-content {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Background blur overlay when a card is centered */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .close-hint {
+            display: none;
+            font-size: 13px;
+            color: #ff477e;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .envelope-wrapper.opened .close-hint {
+            display: block;
+        }
+
+        /* Responsive compatibility for small mobile layouts */
+        @media (max-width: 850px) {
+            .dashboard-container { flex-direction: column; gap: 20px; }
+            .side-column { max-width: 100%; width: 100%; }
+            .left-side .envelope-wrapper, .right-side .envelope-wrapper { transform: none; }
+            .center-flower-zone { order: -1; margin-bottom: 10px; }
+            .envelope-wrapper.zoomed .envelope-card { width: 90%; max-width: 360px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <h1>Happy 6-Month Anniversary! ❤️</h1>
+    <p class="subtitle">Click an envelope to see how much you have changed my life...</p>
+
+    <div class="dashboard-container">
+        
+        <div class="side-column left-side">
+            <div class="envelope-wrapper" onclick="handleCardClick(this)">
+                <div class="envelope-card">
+                    <h3>My Happiness ✨</h3>
+                    <span class="label">Click to view</span>
+                    <div class="wax-seal">💌</div>
+                    <div class="letter-content">
+                        <h3>You Make Me So Happy 💕</h3>
+                        <br>
+                        <p>I just want to start by telling you how incredibly happy you make me. Before you came along, life was just normal, but now every day feels bright and meaningful. Your smile, your laugh, and just your presence can turn my whole day around. You are my true source of happiness.</p>
+                        <div class="close-hint">(Click anywhere to close)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="envelope-wrapper" onclick="handleCardClick(this)">
+                <div class="envelope-card">
+                    <h3>Opening My World 🌍</h3>
+                    <span class="label">Click to view</span>
+                    <div class="wax-seal">💌</div>
+                    <div class="letter-content">
+                        <h3>An Exposed Life 🚀</h3>
+                        <br>
+                        <p>Being with you has completely exposed me to a better version of life. You've opened my eyes to so many new ideas, perspectives, and beautiful ways of seeing the world. I feel like my world has grown so much bigger and more exciting because you are in it.</p>
+                        <div class="close-hint">(Click anywhere to close)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="envelope-wrapper" onclick="handleCardClick(this)">
+                <div class="envelope-card">
+                    <h3>Growing Up 🌱</h3>
+                    <span class="label">Click to view</span>
+                    <div class="wax-seal">💌</div>
+                    <div class="letter-content">
+                        <h3>Maturing with You 🤝</h3>
+                        <br>
+                        <p>These past 6 months have taught me so much about love and life. Loving you has genuinely made me a more mature person. I find myself thinking ahead, taking things more seriously, and wanting to build a real, stable future because you deserve the absolute best version of me.</p>
+                        <div class="close-hint">(Click anywhere to close)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="center-flower-zone">
+            <div class="bouquet">
+                <div class="flower-core"></div>
+            </div>
+            <div class="flower-tag">For My Favorite Person 🌸</div>
+        </div>
+
+        <div class="side-column right-side">
+            <div class="envelope-wrapper" onclick="handleCardClick(this)">
+                <div class="envelope-card">
+                    <h3>Our Laughs 😂</h3>
+                    <span class="label">Click to view</span>
+                    <div class="wax-seal">💌</div>
+                    <div class="letter-content">
+                        <h3>So Much Funnier 🃏</h3>
+                        <br>
+                        <p>You make my life so much funnier! We have our own inside jokes, silly moments, and uncontainable laughter that I wouldn't trade for anything. You bring out my lighthearted side, and I love how we can just be completely goofy together without a care in the world.</p>
+                        <div class="close-hint">(Click anywhere to close)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="envelope-wrapper" onclick="handleCardClick(this)">
+                <div class="envelope-card">
+                    <h3>The Transformation 🔄</h3>
+                    <span class="label">Click to view</span>
+                    <div class="wax-seal">💌</div>
+                    <div class="letter-content">
+                        <h3>How I've Changed 💎</h3>
+                        <br>
+                        <p>When I look back at who I was 6 months ago versus who I am today, the change is undeniable. You didn't just step into my life; you upgraded it. You've brought out a depth, a joy, and a positive energy in me that I never knew I had inside.</p>
+                        <div class="close-hint">(Click anywhere to close)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="envelope-wrapper" onclick="handleCardClick(this)">
+                <div class="envelope-card">
+                    <h3>6 Months & Counting 💖</h3>
+                    <span class="label">Click to view</span>
+                    <div class="wax-seal">💌</div>
+                    <div class="letter-content">
+                        <h3>Happy 6 Months! 🎉</h3>
+                        <br>
+                        <p>Happy 6-Month Anniversary, my love! Thank you for the happiness, the growth, the mind-opening experiences, and the endless laughs. Half a year down, and I am completely ready for all the maturity, fun, and new milestones we'll cross next. I love you so much!</p>
+                        <div class="close-hint">(Click anywhere to close)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeActiveCard()"></div>
+
+    <script>
+        let currentOpenWrapper = null;
+
+        function handleCardClick(wrapper) {
+            const overlay = document.getElementById('overlay');
+
+            if (!wrapper.classList.contains('zoomed')) {
+                closeActiveCard();
+                wrapper.classList.add('zoomed');
+                overlay.classList.add('active');
+                currentOpenWrapper = wrapper;
+            } 
+            else if (!wrapper.classList.contains('opened')) {
+                wrapper.classList.add('opened');
+            } 
+            else {
+                closeActiveCard();
+            }
+        }
+
+        function closeActiveCard() {
+            const overlay = document.getElementById('overlay');
+            if (currentOpenWrapper) {
+                currentOpenWrapper.classList.remove('zoomed');
+                currentOpenWrapper.classList.remove('opened');
+                overlay.classList.remove('active');
+                currentOpenWrapper = null;
+            }
+        }
+
+        function createFlowerPetal() {
+            const container = document.getElementById('hearts-container');
+            if(!container) return;
+            const petal = document.createElement('div');
+            petal.classList.add('heart-bg');
+            
+            const items = ['🌸', '❤️', '✨', '💕'];
+            petal.innerText = items[Math.floor(Math.random() * items.length)];
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+            petal.style.fontSize = Math.random() * 15 + 15 + 'px';
+            container.appendChild(petal);
+            
+            setTimeout(() => { petal.remove(); }, 7000);
+        }
+        setInterval(createFlowerPetal, 450);
+    </script>
+</body>
+</html>
